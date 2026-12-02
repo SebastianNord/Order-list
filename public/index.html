@@ -222,6 +222,9 @@ input.art:focus{outline:none;border-color:var(--accent)}
 .err{color:var(--danger);font-size:13px;font-weight:500;min-height:1em}
 .bigcode{font-size:34px;font-weight:800;letter-spacing:.14em;font-variant-numeric:tabular-nums;word-break:break-all}
 .bigcode.small{font-size:24px}
+.qrbox{display:grid;justify-items:center;margin-top:12px}
+.qrbox[hidden]{display:none}
+.qrbox svg{width:min(260px,100%);height:auto;background:#fff;border-radius:12px}
 .btnrow{display:flex;gap:8px;flex-wrap:wrap}
 .hint{font-size:13px;color:var(--muted);margin:0;text-transform:none;letter-spacing:0;font-weight:400}
 .copy{cursor:pointer}.supcycle{height:38px;min-width:64px;max-width:190px;padding:0 10px;justify-content:center;border-radius:12px;font-size:13px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sq.wide{width:auto;min-width:64px;padding:0 10px}
@@ -339,8 +342,14 @@ var T={
   pickDefault:'Choose a default supplier for this project before ordering.',pickDefaultBtn:'Choose supplier',findAt:'Find at',useDefault:'Default',supplierFor:'Supplier for',allSup:'All suppliers',noSup:'No supplier'
   ,loginTitle:'Log in',userOrEmail:'Username or email',loginBtn:'Log in',needUser:'Enter your username or email.',errLogin:'Wrong username or password.',errDisabled:'This account is disabled. Contact your company admin.',errRate:'Too many attempts. Try again in a few minutes.',pwLabel:'Password',createAccount:'Create account',createCompany:'Create company',
   usernamePh:'e.g. sebastian',username:'Username',usernameHint:'3 to 20 letters, digits, dot, dash or underscore.',errUser:'Username: 3 to 20 letters, digits, dot, dash or underscore.',errUserTaken:'That username is taken. Pick another.',errEmailUsed:'That email already has an account. Log in instead.',errCompanyExists:'That organisation number is already registered. Use its admin code (I have a company admin code) or ask your admin.',errOtherCompany:'This account belongs to another company.',emailLabel:'Email',
-  codeHint3:'Electrician: the join code from your lead. Lead: the company lead code. Same field for both.',haveAdminCode:'I have a company admin code',haveJoinCode:'I have a join code or lead code',adminCodePh2:'Company admin code',newCompanyHint:'You become the admin of the new company. You get the admin code and the lead code after you confirm your email.',
+  codeHint3:'Lead: the company lead code from your admin.',haveAdminCode:'I have a company admin code',haveJoinCode:'I have a join code or lead code',adminCodePh2:'Company admin code',newCompanyHint:'You become the admin of the new company. You get the admin code and the lead code after you confirm your email.',
   finishTitle:'Finish your account',finishHint:'Your account has no company yet. Enter a code to join one.',finishBtn:'Continue',signOut:'Sign out',
+  gJoinTitle:'Join your crew',gCodeLabel:'Join code',gCodeHint:'The code or link from your lead. No account needed.',gNameLabel:'Your name',gNamePh:'e.g. Erik',gNameHint:'Used in all your projects. Your lead sees it next to your items.',gJoinBtn:'Join',gNewPhone:'New phone? Use your PIN',gLeadLogin:'Lead or admin? Log in',gBackJoin:'Electrician? Join with a code',
+  gErrName:'Enter your name (2 to 30 characters).',gErrNameTaken:'Someone in this project already uses that name. Pick another one.',gErrLead:'That is a lead code. Leads log in with an account.',gErrAccount:'You are signed in with an account. Sign out first.',gErrPin:'Wrong code, name or PIN.',gErrLocked:'Too many wrong tries. Try again in 15 minutes.',gErrNotClean:'This phone already has a name in this app. Sign out first, then use your PIN.',gErrPinFmt:'The PIN is 6 digits.',gErrPinSame:'The two PINs are not the same.',errMemberNoAccount:'Electricians do not need an account. Go back and join with the code and your name.',
+  gRecoverTitle:'Get your projects back',gRecoverHint:'Enter the join code of one of your projects, your name and your PIN.',gPinPh:'PIN (6 digits)',gPinPh2:'Same PIN again',gRecoverBtn:'Get back in',
+  gPinTitle:'Add a PIN?',gPinHint:'A 6-digit PIN gets your projects back on a new phone. Without one you join again as new.',gPinSave:'Save PIN',gPinSkip:'Skip',gPinSaved:'PIN saved.',gPinSet:'Set PIN',gPinChange:'Change PIN',
+  gRename:'Change name',gRenameTitle:'Change your name',gRenameSave:'Save name',gNameSaved:'Name changed.',gLeave:'Leave project',gLeaveSure:'Tap again to leave',
+  tmGuest:'Guest',tmHasPin:'PIN',tmResetPin:'Reset PIN',tmResetPinSure:'Tap again to reset PIN',gPinCleared:'PIN cleared.',tmQr:'QR code',tmQrHide:'Hide QR',gQrFail:'Could not make the QR code. Copy the link instead.',
   verifyTitle:'Confirm your email',verifyHint:'We sent a 6-digit code to',resend:'Send the code again',resent:'A new code is on its way.',
   coCreated:'Company created',codesAdminHint:'Shown once. Give it to a colleague who should be a second admin. You can make a new one later.',codesLeadHint:'Give this to your leads. You find it again under Company codes.',adminRole:'Company admin',
   addCodeTitle:'Add a project or role with a code',addCodeBtn:'Add',companyCodes:'Company codes',adminCodeInfo:'The admin code is not stored in clear text. A new code replaces the old one and is shown once.',newAdminCode:'New admin code'},
@@ -366,8 +375,14 @@ var T={
   pickDefault:'Välj en standardleverantör för projektet innan du beställer.',pickDefaultBtn:'Välj leverantör',findAt:'Hitta hos',useDefault:'Standard',supplierFor:'Leverantör för',allSup:'Alla leverantörer',noSup:'Ingen leverantör'
   ,loginTitle:'Logga in',userOrEmail:'Användarnamn eller e-post',loginBtn:'Logga in',needUser:'Skriv ditt användarnamn eller din e-post.',errLogin:'Fel användarnamn eller lösenord.',errDisabled:'Kontot är avstängt. Kontakta din företagsadmin.',errRate:'För många försök. Försök igen om några minuter.',pwLabel:'Lösenord',createAccount:'Skapa konto',createCompany:'Skapa företag',
   usernamePh:'t.ex. sebastian',username:'Användarnamn',usernameHint:'3 till 20 bokstäver, siffror, punkt, bindestreck eller understreck.',errUser:'Användarnamn: 3 till 20 bokstäver, siffror, punkt, bindestreck eller understreck.',errUserTaken:'Användarnamnet är upptaget. Välj ett annat.',errEmailUsed:'E-postadressen har redan ett konto. Logga in istället.',errCompanyExists:'Organisationsnumret är redan registrerat. Använd företagets adminkod (Jag har en adminkod) eller fråga din admin.',errOtherCompany:'Kontot tillhör ett annat företag.',emailLabel:'E-post',
-  codeHint3:'Elektriker: gå med-koden från din ledare. Ledare: företagets ledarkod. Samma fält för båda.',haveAdminCode:'Jag har en adminkod för företaget',haveJoinCode:'Jag har en gå med-kod eller ledarkod',adminCodePh2:'Företagets adminkod',newCompanyHint:'Du blir admin för det nya företaget. Du får adminkoden och ledarkoden när du har bekräftat din e-post.',
+  codeHint3:'Ledare: företagets ledarkod från din admin.',haveAdminCode:'Jag har en adminkod för företaget',haveJoinCode:'Jag har en gå med-kod eller ledarkod',adminCodePh2:'Företagets adminkod',newCompanyHint:'Du blir admin för det nya företaget. Du får adminkoden och ledarkoden när du har bekräftat din e-post.',
   finishTitle:'Slutför ditt konto',finishHint:'Ditt konto har inget företag än. Skriv en kod för att gå med i ett.',finishBtn:'Fortsätt',signOut:'Logga ut',
+  gJoinTitle:'Gå med i ditt gäng',gCodeLabel:'Gå med-kod',gCodeHint:'Koden eller länken från din ledare. Inget konto behövs.',gNameLabel:'Ditt namn',gNamePh:'t.ex. Erik',gNameHint:'Används i alla dina projekt. Din ledare ser det vid dina varor.',gJoinBtn:'Gå med',gNewPhone:'Ny telefon? Använd din PIN-kod',gLeadLogin:'Ledare eller admin? Logga in',gBackJoin:'Elektriker? Gå med med en kod',
+  gErrName:'Skriv ditt namn (2 till 30 tecken).',gErrNameTaken:'Någon i projektet använder redan det namnet. Välj ett annat.',gErrLead:'Det är en ledarkod. Ledare loggar in med ett konto.',gErrAccount:'Du är inloggad med ett konto. Logga ut först.',gErrPin:'Fel kod, namn eller PIN-kod.',gErrLocked:'För många felaktiga försök. Försök igen om 15 minuter.',gErrNotClean:'Den här telefonen har redan ett namn i appen. Logga ut först och använd sedan din PIN-kod.',gErrPinFmt:'PIN-koden är 6 siffror.',gErrPinSame:'PIN-koderna är inte lika.',errMemberNoAccount:'Elektriker behöver inget konto. Gå tillbaka och gå med med koden och ditt namn.',
+  gRecoverTitle:'Hämta tillbaka dina projekt',gRecoverHint:'Skriv gå med-koden för ett av dina projekt, ditt namn och din PIN-kod.',gPinPh:'PIN-kod (6 siffror)',gPinPh2:'Samma PIN-kod igen',gRecoverBtn:'Kom in igen',
+  gPinTitle:'Lägg till en PIN-kod?',gPinHint:'Med en PIN-kod på 6 siffror får du tillbaka dina projekt på en ny telefon. Utan den går du med som ny.',gPinSave:'Spara PIN-kod',gPinSkip:'Hoppa över',gPinSaved:'PIN-koden är sparad.',gPinSet:'Lägg till PIN-kod',gPinChange:'Byt PIN-kod',
+  gRename:'Byt namn',gRenameTitle:'Byt ditt namn',gRenameSave:'Spara namn',gNameSaved:'Namnet är ändrat.',gLeave:'Lämna projektet',gLeaveSure:'Tryck igen för att lämna',
+  tmGuest:'Gäst',tmHasPin:'PIN',tmResetPin:'Nollställ PIN',tmResetPinSure:'Tryck igen för att nollställa',gPinCleared:'PIN-koden är borttagen.',tmQr:'QR-kod',tmQrHide:'Dölj QR',gQrFail:'Kunde inte göra QR-koden. Kopiera länken istället.',
   verifyTitle:'Bekräfta din e-post',verifyHint:'Vi har skickat en kod med 6 siffror till',resend:'Skicka koden igen',resent:'En ny kod är på väg.',
   coCreated:'Företaget är skapat',codesAdminHint:'Visas bara en gång. Ge den till en kollega som ska vara andra admin. Du kan skapa en ny senare.',codesLeadHint:'Ge den till dina ledare. Du hittar den igen under Företagskoder.',adminRole:'Företagsadmin',
   addCodeTitle:'Lägg till ett projekt eller en roll med en kod',addCodeBtn:'Lägg till',companyCodes:'Företagskoder',adminCodeInfo:'Adminkoden sparas inte i klartext. En ny kod ersätter den gamla och visas en gång.',newAdminCode:'Ny adminkod'}
@@ -816,6 +831,7 @@ function validUser(v){return /^[A-Za-z0-9ÅÄÖåäö._-]{3,20}$/.test(v);}
 function authErr(e){
   var m=String((e&&(e.message||e.code))||'').toLowerCase();
   if(m.indexOf('too_many_attempts')>=0)return t('errTooMany');
+  if(m.indexOf('not_guest')>=0)return t('gErrAccount');
   if(m.indexOf('company_pending')>=0)return t('errPending');
   if(m.indexOf('company_rejected')>=0)return t('coRejected');
   if(m.indexOf('rate')>=0||m.indexOf('seconds')>=0||m.indexOf('too many')>=0)return t('errEmailRate');
@@ -826,7 +842,8 @@ function authErr(e){
   if(m.indexOf('email')>=0&&m.indexOf('invalid')>=0)return t('errEmail');
   return t('errServer');
 }
-var SIGNUP_ERR={bad_username:'errUser',username_taken:'errUserTaken',wrong_code:'errCode',bad_org_nr:'errOrg',personal_number:'errPersonal',bad_company_name:'errCoName',company_exists:'errCompanyExists',company_pending:'errPending',company_rejected:'coRejected',other_company:'errOtherCompany'};
+var SIGNUP_ERR={bad_username:'errUser',username_taken:'errUserTaken',wrong_code:'errCode',bad_org_nr:'errOrg',personal_number:'errPersonal',bad_company_name:'errCoName',company_exists:'errCompanyExists',company_pending:'errPending',company_rejected:'coRejected',other_company:'errOtherCompany',member_no_account:'errMemberNoAccount'};
+var GUEST_ERR={wrong_code:'errCode',lead_needs_account:'gErrLead',bad_name:'gErrName',name_taken:'gErrNameTaken',wrong_pin:'gErrPin',locked:'gErrLocked',not_clean:'gErrNotClean',bad_pin:'gErrPinFmt'};
 function inp(id,type,ph,ac,max,extra){
   var p={type:type,id:id,autocomplete:ac,placeholder:ph,maxlength:String(max)};
   if(type!=='password'){p.autocapitalize='none';p.spellcheck='false';}
@@ -843,11 +860,11 @@ function screen(fn,title,lead){
 }
 async function signOut(){
   try{if(sb)await sb.auth.signOut();}catch(e){}
-  ls('ol.session',null);ls('ol.lead',null);S.me=null;S.pending=null;showJoin();
+  ls('ol.session',null);ls('ol.lead',null);S.me=null;S.guest=null;S.pending=null;showJoin();
 }
 
 /* login */
-function showJoin(){
+function showLogin(){
   var u=inp('luser','text',t('userOrEmail'),'username',120);
   var pw=inp('lpw','password',t('pwLoginPh'),'current-password',72);
   var err=h('div',{class:'err',role:'alert'});
@@ -907,9 +924,159 @@ function showJoin(){
     h('div',{class:'btnrow'},
       h('button',{type:'button',class:'alt',onclick:function(){showAccount('signup');}},t('createAccount')),
       h('button',{type:'button',class:'alt',onclick:function(){showAccount('company');}},t('createCompany'))),
+    h('button',{type:'button',class:'linkbtn',onclick:function(){showJoin();}},t('gBackJoin')),
     h('button',{type:'button',class:'alt',onclick:function(){start({co:'DEMO',coName:'Demo',pid:'DEMO',name:'Demo',role:'electrician'});}},t('demo')),
     h('p',{class:'hint'},t('demoHint')));
-  screen(showJoin,t('loginTitle'),t('lead'),form);
+  screen(showLogin,t('loginTitle'),t('lead'),form);
+}
+
+/* ---------- electricians: no account ----------
+   An electrician joins with the project's join code and a name and is signed in anonymously (Supabase anonymous
+   sign-in). One phone can join several projects, also in different companies. An optional 6-digit PIN gets the
+   projects back on a new phone. Leads and admins log in with an account (showLogin). */
+var tsPromise=null;
+/* optional Cloudflare Turnstile check before an anonymous sign-in (set turnstile in config.js, and switch on
+   Captcha protection in Supabase, Authentication, Attack Protection) */
+function captchaToken(){
+  var key=CFG.turnstile;if(!key)return Promise.resolve(undefined);
+  return new Promise(function(res,rej){
+    function go(){
+      var box=h('div',{style:'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60'});
+      document.body.append(box);
+      window.turnstile.render(box,{sitekey:key,callback:function(tok){box.remove();res(tok);},'error-callback':function(){box.remove();rej(new Error('captcha'));}});
+    }
+    if(window.turnstile){go();return;}
+    var sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';sc.async=true;
+    sc.onload=go;sc.onerror=function(){rej(new Error('captcha'));};document.head.append(sc);
+  });
+}
+async function guestSession(){
+  var g=await sb.auth.getSession();
+  if(g.data&&g.data.session)return g.data.session;
+  var cap=await captchaToken();
+  var r=await sb.auth.signInAnonymously(cap?{options:{captchaToken:cap}}:undefined);
+  if(r.error)throw r.error;
+  return r.data.session;
+}
+/* join with a code. name: typed name (first time, or a change); null = keep the name this phone already has */
+async function guestJoin(code,name,err){
+  await guestSession();
+  if(name){
+    var a=await sb.rpc('my_access');if(a.error)throw a.error;
+    if(a.data.guest&&a.data.username!==name){
+      var rn=await sb.rpc('guest_set_name',{p_name:name});if(rn.error)throw rn.error;
+      if(rn.data.error){err.textContent=t(GUEST_ERR[rn.data.error]||'errServer');return;}
+    }
+  }
+  var r=await sb.rpc('guest_join',{p_code:code,p_name:name||null});
+  if(r.error)throw r.error;
+  var d=r.data;
+  if(d.error){err.textContent=t(GUEST_ERR[d.error]||'errServer');return;}
+  ls('ol.gname',d.name);S.guest={name:d.name,hasPin:!!d.has_pin};
+  var go=function(){start({co:d.company_id,coName:d.company_name,pid:d.project_id,name:d.name,role:d.role});};
+  if(!d.has_pin&&!ls('ol.pinasked')){ls('ol.pinasked','1');showPinSetup(go);return;}
+  go();
+}
+/* welcome screen: join code + name */
+function showJoin(){
+  var code=inp('jcode','text',t('codePh2'),'off',12,{autocapitalize:'characters'});
+  var name=inp('jname','text',t('gNamePh'),'nickname',30);
+  if(S.prefCode){code.value=S.prefCode;S.prefCode=null;}
+  var gn=ls('ol.gname');if(gn)name.value=gn;
+  var err=h('div',{class:'err',role:'alert'});
+  var btn=h('button',{type:'submit',class:'go2'},t('gJoinBtn'),icon('plus'));
+  var form=h('form',{class:'form',novalidate:true,onsubmit:async function(e){
+    e.preventDefault();err.textContent='';
+    var c=code.value.replace(/[^A-Za-z0-9]/g,''),n=name.value.trim().replace(/\s+/g,' ');
+    if(c.length<4){err.textContent=t('needJoinCode');code.focus();return;}
+    if(n.length<2||n.length>30){err.textContent=t('gErrName');name.focus();return;}
+    if(!sb){err.textContent=t('errServer');return;}
+    btn.disabled=true;
+    try{await guestJoin(c,n,err);}catch(x){err.textContent=authErr(x);}
+    btn.disabled=false;
+  }},
+    h('label',{for:'jcode'},t('gCodeLabel'),code),h('p',{class:'hint'},t('gCodeHint')),
+    h('label',{for:'jname'},t('gNameLabel'),name),h('p',{class:'hint'},t('gNameHint')),
+    err,btn,
+    h('button',{type:'button',class:'linkbtn',onclick:showRecover},t('gNewPhone')),
+    h('button',{type:'button',class:'linkbtn',onclick:showLogin},t('gLeadLogin')));
+  screen(showJoin,t('gJoinTitle'),t('lead'),form);
+}
+/* new phone: join code of one of my projects + name + PIN */
+function showRecover(){
+  var code=inp('rcode2','text',t('codePh2'),'off',12,{autocapitalize:'characters'});
+  var name=inp('rname','text',t('gNamePh'),'nickname',30);
+  var pin=inp('rpin','password',t('gPinPh'),'off',6,{inputmode:'numeric'});
+  var gn=ls('ol.gname');if(gn)name.value=gn;
+  var err=h('div',{class:'err',role:'alert'});
+  var out=h('button',{type:'button',class:'linkbtn',hidden:true,onclick:signOut},t('signOut'));
+  var btn=h('button',{type:'submit',class:'go2'},t('gRecoverBtn'),icon('check'));
+  var form=h('form',{class:'form',novalidate:true,onsubmit:async function(e){
+    e.preventDefault();err.textContent='';out.hidden=true;
+    var c=code.value.replace(/[^A-Za-z0-9]/g,''),n=name.value.trim().replace(/\s+/g,' '),p=pin.value.replace(/\D/g,'');
+    if(c.length<4){err.textContent=t('needJoinCode');code.focus();return;}
+    if(n.length<2){err.textContent=t('gErrName');name.focus();return;}
+    if(p.length!==6){err.textContent=t('gErrPinFmt');pin.focus();return;}
+    if(!sb){err.textContent=t('errServer');return;}
+    btn.disabled=true;
+    try{
+      await guestSession();
+      var r=await sb.rpc('guest_recover',{p_code:c,p_name:n,p_pin:p});
+      if(r.error)throw r.error;
+      if(r.data.error){err.textContent=t(GUEST_ERR[r.data.error]||'errServer');if(r.data.error==='not_clean')out.hidden=false;btn.disabled=false;return;}
+      ls('ol.gname',r.data.name);ls('ol.pinasked','1');
+      await restoreAccess(true);return;
+    }catch(x){err.textContent=authErr(x);}
+    btn.disabled=false;
+  }},
+    h('label',{for:'rcode2'},t('gCodeLabel'),code),h('label',{for:'rname'},t('gNameLabel'),name),h('label',{for:'rpin'},t('gPinPh'),pin),
+    err,btn,out,
+    h('button',{type:'button',class:'linkbtn',onclick:function(){showJoin();}},t('backSimple')));
+  screen(showRecover,t('gRecoverTitle'),t('gRecoverHint'),form);
+}
+/* set or change the PIN (next() runs after saving or skipping) */
+function showPinSetup(next){
+  var pin=inp('spin','password',t('gPinPh'),'off',6,{inputmode:'numeric'});
+  var pin2=inp('spin2','password',t('gPinPh2'),'off',6,{inputmode:'numeric'});
+  var err=h('div',{class:'err',role:'alert'});
+  var btn=h('button',{type:'submit',class:'go2'},t('gPinSave'),icon('check'));
+  var form=h('form',{class:'form',novalidate:true,onsubmit:async function(e){
+    e.preventDefault();err.textContent='';
+    var a=pin.value.replace(/\D/g,''),b=pin2.value.replace(/\D/g,'');
+    if(a.length!==6){err.textContent=t('gErrPinFmt');pin.focus();return;}
+    if(a!==b){err.textContent=t('gErrPinSame');pin2.focus();return;}
+    btn.disabled=true;
+    try{
+      var r=await sb.rpc('guest_set_pin',{p_pin:a});
+      if(r.error)throw r.error;
+      if(r.data.error){err.textContent=t(GUEST_ERR[r.data.error]||'errServer');btn.disabled=false;return;}
+      if(S.guest)S.guest.hasPin=true;
+      toast(t('gPinSaved'));next();return;
+    }catch(x){err.textContent=authErr(x);}
+    btn.disabled=false;
+  }},pin,pin2,err,btn,h('button',{type:'button',class:'linkbtn',onclick:function(){next();}},t('gPinSkip')));
+  screen(function(){showPinSetup(next);},t('gPinTitle'),t('gPinHint'),form);
+}
+/* change my name (same in every project) */
+function showRename(next){
+  var name=inp('nname','text',t('gNamePh'),'nickname',30);
+  if(S.guest)name.value=S.guest.name;
+  var err=h('div',{class:'err',role:'alert'});
+  var btn=h('button',{type:'submit',class:'go2'},t('gRenameSave'),icon('check'));
+  var form=h('form',{class:'form',novalidate:true,onsubmit:async function(e){
+    e.preventDefault();err.textContent='';
+    var n=name.value.trim().replace(/\s+/g,' ');
+    if(n.length<2||n.length>30){err.textContent=t('gErrName');name.focus();return;}
+    btn.disabled=true;
+    try{
+      var r=await sb.rpc('guest_set_name',{p_name:n});
+      if(r.error)throw r.error;
+      if(r.data.error){err.textContent=t(GUEST_ERR[r.data.error]||'errServer');btn.disabled=false;return;}
+      ls('ol.gname',r.data.name);ls('ol.session',null);toast(t('gNameSaved'));next();return;
+    }catch(x){err.textContent=authErr(x);}
+    btn.disabled=false;
+  }},name,err,btn,h('button',{type:'button',class:'linkbtn',onclick:function(){next();}},t('backSimple')));
+  screen(function(){showRename(next);},t('gRenameTitle'),null,form);
 }
 
 /* create account (mode signup), create company (mode company), finish an account that has no company yet (mode finish) */
@@ -1031,10 +1198,22 @@ function showCodes(d){
 
 /* where does this account go? One place goes straight in, otherwise pick. force always shows the list. */
 async function restoreAccess(force){
-  await ensureAuth();
+  var ses=await ensureAuth();
   var r=await sb.rpc('my_access');if(r.error)throw r.error;
   var a=r.data;
-  if(!a.profile){showAccount('finish');return;}
+  if(!a.profile){
+    if(a.guest){
+      S.me=null;S.guest={name:a.username,hasPin:!!a.has_pin};
+      var gopts=(a.projects||[]).map(function(p){
+        return {title:p.project_id,line:p.company_name,sub:t('electrician'),co:p.company_id,pid:p.project_id,go:function(){
+          start({co:p.company_id,coName:p.company_name,pid:p.project_id,name:p.name,role:p.role});}};});
+      if(!force&&gopts.length===1){gopts[0].go();return;}
+      showPicker(gopts,a.username,S.guest);return;
+    }
+    if(ses.user&&ses.user.is_anonymous){showJoin();return;}
+    showAccount('finish');return;
+  }
+  S.guest=null;
   S.me={username:a.username,company:a.company_id,companyName:a.company_name};
   var opts=[];
   (a.staff||[]).forEach(function(c){
@@ -1054,10 +1233,21 @@ function projCard(title,line,badge,go){
     h('span',{class:'tx'},badge?h('span',{class:'rb'},badge):null,h('span',{class:'t1'},title),line?h('span',{class:'t2'},line):null),
     h('span',{class:'pgo','aria-hidden':'true'},icon('next')));
 }
-function showPicker(opts,username){
+function showPicker(opts,username,guest){
   var list=h('div',{class:'projlist'});
   if(!opts.length)list.append(h('p',{class:'hint'},t('errNoAccess')));
-  opts.forEach(function(o){list.append(projCard(o.title,o.line,o.sub,o.go));});
+  function leaveBtn(o){
+    var armed=false,b=h('button',{type:'button',class:'linkbtn',onclick:async function(){
+      if(!armed){armed=true;b.textContent=t('gLeaveSure');setTimeout(function(){armed=false;b.textContent=t('gLeave');},4000);return;}
+      try{var r=await sb.rpc('guest_leave_project',{p_company:o.co,p_id:o.pid});if(r.error)throw r.error;ls('ol.session',null);restoreAccess(true);}
+      catch(e){toast(t('errServer'));}
+    }},t('gLeave'));
+    return b;
+  }
+  opts.forEach(function(o){
+    var card=projCard(o.title,o.line,o.sub,o.go);
+    list.append(guest&&o.pid?h('div',{style:'display:grid;gap:4px'},card,leaveBtn(o)):card);
+  });
   var code=inp('pcode','text',t('codePh2'),'off',12,{autocapitalize:'characters'});
   var err=h('div',{class:'err',role:'alert'});
   var btn=h('button',{type:'submit',class:'alt'},t('addCodeBtn'));
@@ -1067,6 +1257,7 @@ function showPicker(opts,username){
     if(c.length<4){err.textContent=t('needJoinCode');code.focus();return;}
     btn.disabled=true;
     try{
+      if(guest){await guestJoin(c,null,err);btn.disabled=false;return;}
       var r=await sb.rpc('join_with_code',{p_code:c});
       if(r.error)throw r.error;
       if(r.data.error){err.textContent=t(SIGNUP_ERR[r.data.error]||'errCode');btn.disabled=false;return;}
@@ -1077,7 +1268,10 @@ function showPicker(opts,username){
   var box=h('div',{class:'addbox',hidden:true},form);
   var jb=h('button',{type:'button',class:'joinbtn','aria-expanded':'false',onclick:function(){
     box.hidden=!box.hidden;jb.setAttribute('aria-expanded',String(!box.hidden));if(!box.hidden)code.focus();}},icon('plus'),t('joinProject'));
-  screen(function(){showPicker(opts,username);},username?t('pickHi')+', '+username:t('pickAccess'),t('pickAccess'),list,jb,box,
+  var gbar=guest?h('div',{class:'btnrow'},
+    h('button',{type:'button',class:'alt',onclick:function(){showPinSetup(function(){restoreAccess(true);});}},t(guest.hasPin?'gPinChange':'gPinSet')),
+    h('button',{type:'button',class:'alt',onclick:function(){showRename(function(){restoreAccess(true);});}},t('gRename'))):null;
+  screen(function(){showPicker(opts,username,guest);},username?t('pickHi')+', '+username:t('pickAccess'),t('pickAccess'),list,jb,box,gbar,
     h('button',{type:'button',class:'linkbtn',onclick:signOut},t('signOut')));
 }
 
@@ -1089,7 +1283,7 @@ async function showProjects(m){
   var mk=h('button',{type:'submit',class:'go2'},t('createProject'),icon('plus'));
   function fail(e){
     var x=String((e&&e.message)||'');
-    if(x.indexOf('not_allowed')>=0||x.indexOf('not_signed_in')>=0){showJoin();return t('leadExpired');}
+    if(x.indexOf('not_allowed')>=0||x.indexOf('not_signed_in')>=0){showLogin();return t('leadExpired');}
     if(x.indexOf('company_pending')>=0)return t('errPending');
     if(x.indexOf('project_exists')>=0)return t('errProjExists');
     if(x.indexOf('bad_project_id')>=0)return t('needPid');
@@ -1618,6 +1812,18 @@ function renderHistory(){
 /* ---------- suppliers screen (leads) ----------
    Pick the project's default supplier from the list, and add, change or delete the company's own suppliers. */
 /* ---------- team: join code for the crew, lead invite code for the company admin ---------- */
+var qrLib=null;
+/* QR code library, loaded only when a lead asks for the code */
+function loadQr(){
+  if(window.qrcode)return Promise.resolve(window.qrcode);
+  if(qrLib)return qrLib;
+  qrLib=new Promise(function(res,rej){
+    var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';
+    sc.onload=function(){if(window.qrcode)res(window.qrcode);else{qrLib=null;rej(new Error('qr'));}};
+    sc.onerror=function(){qrLib=null;rej(new Error('qr'));};document.head.append(sc);
+  });
+  return qrLib;
+}
 function fmtCode(c){return c&&(c.length===6||c.length===8)?c.slice(0,c.length/2)+'-'+c.slice(c.length/2):(c||'');}
 async function loadTeam(){
   if(S.local||S.demo||!sb)return;
@@ -1636,10 +1842,11 @@ async function loadTeam(){
   }catch(e){S.team={error:true};}
   render();
 }
-async function memberAct(fn,uid){
+async function memberAct(fn,uid,msg){
   try{
     var r=await sb.rpc(fn,{p_company:S.session.co,p_id:S.session.pid,p_user:uid});
     if(r.error)throw r.error;
+    if(msg)toast(msg);
     var m=await sb.rpc('project_members',{p_company:S.session.co,p_id:S.session.pid});
     if(m.error)throw m.error;
     S.team.members=m.data||[];render();
@@ -1656,9 +1863,11 @@ function renderMembers(tm){
       h('span',{class:'pill'+(isLead?' ok':'')},isLead?t('tmLead'):t('tmMember')),
       h('span',{class:'pill'},t('tmJoined')+' '+fmtTs(m.joined_at)));
     if(m.last_item_at)meta.append(h('span',{class:'pill'},t('tmActive')+' '+fmtTs(m.last_item_at)));
+    if(m.is_guest)meta.append(h('span',{class:'pill'},t('tmGuest')+(m.has_pin?' · '+t('tmHasPin'):'')));
     var acts=h('div',{class:'acts'});
     if(!isLead){
-      acts.append(h('button',{type:'button',class:'btn'+(tm.sure==='p'+k?' sure':''),onclick:function(){teamSure('p'+k,function(){memberAct('project_promote_member',m.user_id);});}},tm.sure==='p'+k?t('tmPromoteSure'):t('tmPromote')));
+      if(!m.is_guest)acts.append(h('button',{type:'button',class:'btn'+(tm.sure==='p'+k?' sure':''),onclick:function(){teamSure('p'+k,function(){memberAct('project_promote_member',m.user_id);});}},tm.sure==='p'+k?t('tmPromoteSure'):t('tmPromote')));
+      if(m.is_guest&&m.has_pin)acts.append(h('button',{type:'button',class:'btn'+(tm.sure==='x'+k?' sure':''),onclick:function(){teamSure('x'+k,function(){memberAct('guest_reset_pin',m.user_id,t('gPinCleared'));});}},tm.sure==='x'+k?t('tmResetPinSure'):t('tmResetPin')));
       acts.append(h('button',{type:'button',class:'btn'+(tm.sure==='r'+k?' sure':''),onclick:function(){teamSure('r'+k,function(){memberAct('project_remove_member',m.user_id);});}},tm.sure==='r'+k?t('tmRemoveSure'):t('tmRemove')));
     }
     list.append(h('div',{class:'card'},h('div',{class:'main'},h('div',{class:'title'},m.name+(mine?' ('+t('tmYou')+')':'')),meta),acts));
@@ -1695,9 +1904,15 @@ function renderTeam(){
     h('button',{type:'button',class:'btn pri',onclick:function(){copyText(tm.code);}},t('tmCopy')),
     h('button',{type:'button',class:'btn',onclick:function(){copyText(link);}},t('tmCopyLink')));
   if(navigator.share)btns.append(h('button',{type:'button',class:'btn',onclick:function(){navigator.share({title:'Order List',text:t('tmShareText'),url:link}).catch(function(){});}},t('tmShare')));
+  var qrBox=h('div',{class:'qrbox',hidden:true});
+  btns.append(h('button',{type:'button',class:'btn',onclick:function(){
+    if(!qrBox.hidden){qrBox.hidden=true;return;}
+    loadQr().then(function(Q){var c=Q(0,'M');c.addData(link);c.make();qrBox.innerHTML=c.createSvgTag(6,3);qrBox.hidden=false;})
+      .catch(function(){toast(t('gQrFail'));});
+  }},t('tmQr')));
   btns.append(h('button',{type:'button',class:'btn'+(tm.sure==='join'?' sure':''),onclick:function(){teamSure('join',newJoinCode);}},tm.sure==='join'?t('tmNewSure'):t('tmNew')));
   wrap.append(h('div',{class:'form supform'},h('h3',{style:'margin:0;font-size:17px'},t('tmJoinTitle')),
-    h('div',{class:'bigcode'},fmtCode(tm.code)),h('p',{class:'hint'},t('tmJoinHint')),btns));
+    h('div',{class:'bigcode'},fmtCode(tm.code)),h('p',{class:'hint'},t('tmJoinHint')),btns,qrBox));
   if(tm.members)wrap.append(renderMembers(tm));
   if(tm.admin&&tm.invite){
     wrap.append(h('div',{class:'form supform'},h('h3',{style:'margin:0;font-size:17px'},t('tmInviteTitle')),
@@ -1754,10 +1969,17 @@ function recent(it){var d=new Date(it.at);return !isNaN(d)&&Date.now()-d<3000;}
   if(saved&&saved.pid==='DEMO'&&!j){start(saved);return;}
   if(!sb){showJoin();return;}
   var ses=null;try{var g=await sb.auth.getSession();ses=g.data&&g.data.session;}catch(e){}
-  if(!ses){ls('ol.session',null);if(j){S.prefCode=j;showAccount('signup');}else showJoin();return;}
+  if(!ses){ls('ol.session',null);if(j)S.prefCode=j;showJoin();return;}
   try{
     /* a shared link carries the join code: add that project to this account */
-    if(j){
+    if(j&&ses.user&&ses.user.is_anonymous){
+      var ga=await sb.rpc('my_access');
+      if(ga.error||!ga.data||!ga.data.guest){S.prefCode=j;showJoin();return;}
+      var gr=await sb.rpc('guest_join',{p_code:j,p_name:null});
+      if(!gr.error&&gr.data&&!gr.data.error&&gr.data.kind==='member'){
+        start({co:gr.data.company_id,coName:gr.data.company_name,pid:gr.data.project_id,name:gr.data.name,role:gr.data.role});return;}
+      if(gr.data&&gr.data.error==='name_taken')toast(t('gErrNameTaken'));
+    }else if(j){
       var r=await sb.rpc('join_with_code',{p_code:j});
       if(!r.error&&r.data&&!r.data.error){
         if(r.data.kind==='lead'){showProjects({co:r.data.company_id,coName:r.data.company_name,name:r.data.name,admin:false});return;}
